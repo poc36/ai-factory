@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Factory — Ваш цифровой завод</title>
+  <meta name="description" content="AI Factory — нанимайте AI-специалистов для своих задач. Более 80 агентов в 10 отделах." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="url(#g1)"/><path d="M8 22l4-8 4 4 4-6 4 10" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="8" r="3" fill="#A78BFA"/><defs><linearGradient id="g1" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#7C3AED"/><stop offset="1" stop-color="#1D4ED8"/></defs></svg>
+      </div>
+      <div>
+        <h1 class="brand-name">AI Factory</h1>
+        <span class="brand-sub">Цифровой завод агентов</span>
+      </div>
+    </div>
+    <div class="header-stats">
+      <div class="stat-chip" id="stat-total">
+        <span class="stat-num">80+</span>
+        <span class="stat-label">Агентов</span>
+      </div>
+      <div class="stat-chip hired-chip" id="stat-hired">
+        <span class="stat-num" id="hired-count">0</span>
+        <span class="stat-label">Нанято</span>
+      </div>
+    </div>
+    <button class="btn-team" id="btn-open-team">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M17 20H22V18C22 16.3431 20.6569 15 19 15C18.0444 15 17.1931 15.4468 16.6438 16.1429M17 20H7M17 20V18C17 17.3438 16.8736 16.717 16.6438 16.1429M7 20H2V18C2 16.3431 3.34315 15 5 15C5.95561 15 6.80686 15.4468 7.35625 16.1429M7 20V18C7 17.3438 7.12642 16.717 7.35625 16.1429M7.35625 16.1429C7.8943 15.4468 8.69294 15 9.5 15H14.5C15.3071 15 16.1057 15.4468 16.6438 16.1429M15 7C15 8.65685 13.6569 10 12 10C10.3431 10 9 8.65685 9 7C9 5.34315 10.3431 4 12 4C13.6569 4 15 5.34315 15 7ZM21 10C21 11.1046 20.1046 12 19 12C17.8954 12 17 11.1046 17 10C17 8.89543 17.8954 8 19 8C20.1046 8 21 8.89543 21 10ZM7 10C7 11.1046 6.10457 12 5 12C3.89543 12 3 11.1046 3 10C3 8.89543 3.89543 8 5 8C6.10457 8 7 8.89543 7 10Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Моя команда
+      <span class="team-badge" id="team-badge">0</span>
+    </button>
+  </header>
+
+  <!-- HERO TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker-track" id="ticker">
+      <span>🤖 Frontend Developer</span><span>🏗️ Backend Architect</span><span>🎨 UI Designer</span><span>📈 Growth Hacker</span><span>🛡️ Security Engineer</span><span>📊 Product Manager</span><span>🎬 Studio Producer</span><span>🧪 Reality Checker</span><span>💰 PPC Strategist</span><span>🤖 AI Engineer</span><span>📚 Content Creator</span><span>🔍 SEO Specialist</span>
+      <span>🤖 Frontend Developer</span><span>🏗️ Backend Architect</span><span>🎨 UI Designer</span><span>📈 Growth Hacker</span><span>🛡️ Security Engineer</span><span>📊 Product Manager</span><span>🎬 Studio Producer</span><span>🧪 Reality Checker</span><span>💰 PPC Strategist</span><span>🤖 AI Engineer</span><span>📚 Content Creator</span><span>🔍 SEO Specialist</span>
+    </div>
+  </div>
+
+  <!-- MAIN LAYOUT -->
+  <main class="main">
+
+    <!-- SIDEBAR: Divisions -->
+    <aside class="sidebar">
+      <div class="sidebar-title">Отделы</div>
+      <nav class="division-nav" id="division-nav">
+        <!-- filled by JS -->
+      </nav>
+    </aside>
+
+    <div style="flex:1; display:flex; flex-direction:column; min-width:0;">
+      
+      <!-- WORKSPACE PANEL -->
+      <section class="workspace-section">
+        <div class="workspace-panel">
+          <div class="workspace-title">Рабочая область (Оркестратор)</div>
+          
+          <div class="workspace-hired-tags" id="ws-hired-tags">
+            <span class="ws-empty-hint">Наймите агентов, чтобы отправить им задачу...</span>
+          </div>
+
+          <div class="workspace-input-row">
+            <textarea id="ws-input" class="workspace-input" rows="1" placeholder="Опишите задачу для вашей команды агентов..."></textarea>
+            <div class="workspace-actions">
+              <button id="btn-execute" class="btn-execute" disabled>Выполнить</button>
+              <button id="btn-collaborate" class="btn-collaborate" disabled title="Агенты будут обсуждать задачу вместе">Запустить консилиум</button>
+            </div>
+          </div>
+
+          <div class="workspace-results" id="ws-results">
+            <!-- Results injected here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTENT: Agent Cards -->
+      <section class="content" id="content" style="padding-top:0;">
+        <div class="content-header">
+        <h2 class="division-title" id="division-title">Все агенты</h2>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <input type="text" id="search-input" placeholder="Поиск агента..." />
+        </div>
+      </div>
+      <div class="agents-grid" id="agents-grid">
+        <!-- filled by JS -->
+      </div>
+    </section>
+    
+    </div> <!-- end right column wrapper -->
+
+  </main>
+
+  <!-- TEAM PANEL OVERLAY -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="team-panel" id="team-panel">
+    <div class="team-panel-header">
+      <h2>Моя команда</h2>
+      <button class="btn-close" id="btn-close-team">✕</button>
+    </div>
+    <div class="team-empty" id="team-empty">
+      <div class="team-empty-icon">🏭</div>
+      <p>Завод пустует.<br/>Наймите первого агента!</p>
+    </div>
+    <div class="team-list" id="team-list"></div>
+    <div class="team-footer" id="team-footer" style="display:none">
+      <button class="btn-fire-all" id="btn-fire-all">Уволить всех</button>
+    </div>
+  </aside>
+
+  <!-- AGENT MODAL -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modal-close">✕</button>
+      <div class="modal-body" id="modal-body">
+        <!-- filled by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
